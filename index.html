@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SDM Analytics LLC — Mathematical Derivations &amp; Interactive Strategy Tutorial (SDM-QR-2026-12)</title>
+  <style>
+    :root {
+      --bg-deep: #020617;
+      --bg-panel: #0F172A;
+      --bg-card: #131C31;
+      --bg-input: #0B1222;
+      --navy-header: #0B1F3A;
+      --gold: #C59B27;
+      --gold-light: #E2B842;
+      --cyan: #38BDF8;
+      --emerald: #34D399;
+      --rose: #FB7185;
+      --text-main: #F8FAFC;
+      --text-muted: #CBD5E1;
+      --text-dim: #94A3B8;
+      --border: #1E293B;
+      --border-light: #334155;
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 31, 58, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--gold);
+      padding: 12px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: #FFFFFF;
+    }
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+    }
+    .doc-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      background: #020617;
+      color: var(--gold-light);
+      border: 1px solid rgba(197, 155, 39, 0.5);
+      padding: 5px 11px;
+      border-radius: 5px;
+    }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 28px;
+      padding: 28px 24px 64px 24px;
+    }
+
+    /* Sidebar TOC */
+    .sidebar {
+      position: sticky;
+      top: 76px;
+      align-self: start;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      border-radius: 8px;
+      padding: 18px 16px;
+    }
+    .sidebar h4 {
+      margin: 0 0 12px 0;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--gold-light);
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .toc-list li { margin-bottom: 8px; }
+    .toc-list a {
+      display: block;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 13px;
+      padding: 5px 8px;
+      border-radius: 4px;
+      border-left: 2px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .toc-list a:hover {
+      background: rgba(197, 155, 39, 0.1);
+      color: #FFFFFF;
+      border-left-color: var(--gold);
+    }
+    .toc-num {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--gold-light);
+      margin-right: 6px;
+    }
+
+    /* Main Content */
+    .content { min-width: 0; }
+    .hero-card {
+      background: linear-gradient(135deg, #0B1F3A 0%, #0F172A 100%);
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      padding: 26px 28px;
+      margin-bottom: 26px;
+    }
+    .hero-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      line-height: 1.3;
+      margin: 0 0 12px 0;
+      color: #FFFFFF;
+    }
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 15px;
+      margin: 0;
+    }
+
+    .module-section {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+    }
+    .sec-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+    .sec-badge {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--bg-deep);
+      background: var(--gold);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .sec-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      margin: 0;
+      color: #FFFFFF;
+    }
+
+    h3 {
+      font-size: 15.5px;
+      color: var(--gold-light);
+      margin: 18px 0 8px 0;
+    }
+    p { margin: 0 0 12px 0; color: var(--text-muted); font-size: 14.5px; }
+    ul, ol { margin: 0 0 14px 0; padding-left: 22px; color: var(--text-muted); font-size: 14.5px; }
+    li { margin-bottom: 6px; }
+    strong { color: #FFFFFF; }
+
+    /* Derivation Boxes */
+    .math-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-light);
+      border-left: 3.5px solid var(--cyan);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 14px 0;
+      font-family: var(--font-mono);
+      font-size: 13.2px;
+      line-height: 1.65;
+      color: #E2E8F0;
+      overflow-x: auto;
+    }
+    .math-box .comment { color: #64748B; }
+    .math-box .result { color: var(--emerald); font-weight: 700; }
+    .math-box .accent { color: var(--gold-light); font-weight: 700; }
+
+    .proof-step {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px dashed var(--border-light);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 10px 0;
+    }
+    .proof-label {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 4px;
+    }
+
+    /* Interactive Lab Panels */
+    .lab-panel {
+      background: #0A1120;
+      border: 1px solid rgba(197, 155, 39, 0.45);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-top: 18px;
+    }
+    .lab-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .lab-title {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+    .slider-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .control-group {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 6px;
+    }
+    .control-group label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .control-group span.val-readout {
+      font-family: var(--font-mono);
+      color: var(--cyan);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+    }
+    .kpi-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 12px 14px;
+    }
+    .kpi-lbl {
+      font-size: 11.5px;
+      color: var(--text-dim);
+      margin-bottom: 4px;
+    }
+    .kpi-num {
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+    .pos { color: var(--emerald) !important; }
+    .neg { color: var(--rose) !important; }
+    .gold-txt { color: var(--gold-light) !important; }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 13.5px;
+    }
+    th {
+      background: var(--navy-header);
+      color: #FFFFFF;
+      text-align: left;
+      padding: 9px 12px;
+      border: 1px solid var(--border-light);
+      font-weight: 600;
+    }
+    td {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    tr:nth-child(even) td { background: rgba(15, 23, 42, 0.55); }
+    code {
+      font-family: var(--font-mono);
+      font-size: 12.8px;
+      background: rgba(56, 189, 248, 0.12);
+      color: #7DD3FC;
+      padding: 2px 5px;
+      border-radius: 3px;
+    }
+
+    canvas {
+      width: 100%;
+      height: 220px;
+      background: #060B16;
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      margin-top: 12px;
+      display: block;
+    }
+
+    @media (max-width: 920px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="topbar">
+    <div class="brand-group">
+      <svg width="34" height="34" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="2" width="36" height="36" rx="6" fill="#020617" stroke="#C59B27" stroke-width="1.8"/>
+        <path d="M 7 29 Q 13 13, 19 22 T 31 11" fill="none" stroke="#C59B27" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="31" cy="11" r="2.5" fill="#38BDF8"/>
+      </svg>
+      <div>
+        <div class="brand-title">SDM ANALYTICS LLC</div>
+        <div class="brand-sub">Quantitative Rates &amp; Stochastic Modeling Tutorial</div>
+      </div>
+    </div>
+    <div class="doc-pill">MONOGRAH &amp; INTERACTIVE LAB: SDM-QR-2026-12</div>
+  </header>
+
+  <div class="layout">
+    <!-- Sticky Sidebar TOC -->
+    <aside class="sidebar">
+      <h4>Mathematical Modules</h4>
+      <ul class="toc-list">
+        <li><a href="#sec-1"><span class="toc-num">01</span>CME SR3 Contract &amp; DV01</a></li>
+        <li><a href="#sec-2"><span class="toc-num">02</span>Orthogonal Curve Factors</a></li>
+        <li><a href="#sec-3"><span class="toc-num">03</span>Calendar vs. Butterfly Proofs</a></li>
+        <li><a href="#sec-4"><span class="toc-num">04</span>FOMC Tail Risk &amp; CVaR</a></li>
+        <li><a href="#sec-5"><span class="toc-num">05</span>Ornstein-Uhlenbeck &amp; AR(1)</a></li>
+        <li><a href="#sec-6"><span class="toc-num">06</span>Fee Hurdles &amp; Expected Value</a></li>
+        <li><a href="#sec-7"><span class="toc-num">07</span>T-Bill Collateral &amp; Sharpe</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content">
+      <section class="hero-card">
+        <div class="hero-kicker">Complete Mathematical Reference &amp; Verification Guide</div>
+        <h1 class="hero-title">First-Principles Derivations for CME SOFR (SR3) Calendar Spreads &amp; Curve-Neutral Butterflies</h1>
+        <p class="hero-desc">
+          A step-by-step mathematical walkthrough of every equation, factor decomposition, stochastic differential equation, exact discrete-time estimator, and fee-adjusted decision gate implemented in <code>sdm_sr3_ou_engine.R</code>.
+        </p>
+      </section>
+
+      <!-- SECTION 01 -->
+      <section id="sec-1" class="module-section">
+        <div class="sec-header">
+          <span class="sec-badge">01</span>
+          <h2 class="sec-title">CME Three-Month SOFR (SR3) Pricing &amp; DV01 Derivation</h2>
+        </div>
+        <p>
+          A CME Three-Month SOFR (<code>SR3</code>) futures contract settles to the compounded daily Secured Overnight Financing Rate over a three-month reference quarter (accrual fraction &alpha; = 90/360 = 0.25 years) on a <strong>$1,000,000 notional</strong> deposit.
+        </p>
+        <div class="proof-step">
+          <div class="proof-label">Step 1: IMM Index Quote Convention</div>
+          <p>Let <em>R<sub>i</sub></em> denote the annualized implied forward SOFR rate (in percentage points) for quarterly contract <em>i</em>. The futures price <em>P<sub>i</sub></em> is quoted on an IMM index basis:</p>
+          <div class="math-box">
+            P<sub>i</sub> = 100.00 &minus; R<sub>i</sub> &nbsp;&nbsp;&hArr;&nbsp;&nbsp; &Delta;P<sub>i</sub> = &minus;&Delta;R<sub>i</sub>
+          </div>
+        </div>
+        <div class="proof-step">
+          <div class="proof-label">Step 2: Exact Dollar Value of 1 Basis Point (DV01) &amp; Quarter-Tick</div>
+          <p>Because the underlying accrual period is 1 quarter (&alpha; = 0.25 years) on $1,000,000 notional, a 1.00 percentage point (100 bps) move in <em>R<sub>i</sub></em> changes contract value by $1,000,000 &times; 0.01 &times; 0.25 = <strong>$2,500.00</strong>:</p>
+          <div class="math-box">
+            DV01 (1.00 bp = 0.01 price pts) = $2,500.00 / 100 = <span class="result">$25.00 per basis point</span><br>
+            Minimum Tick (0.25 bps = 0.0025 pts) = $25.00 &times; 0.25 = <span class="result">$6.25 per quarter-tick</span><br>
+            Ticks per 1.00 Price Point = 1.00 / 0.0025 = <span class="accent">400 quarter-ticks</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 02 -->
+      <section id="sec-2" class="module-section">
+        <div class="sec-header">
+          <span class="sec-badge">02</span>
+          <h2 class="sec-title">Orthogonal Three-Factor Yield Curve Decomposition</h2>
+        </div>
+        <p>
+          Principal Component Analysis (PCA) of short-term interest rate (STIR) strips demonstrates that over 98% of daily and overnight variance across three consecutive quarterly contracts (<em>Q<sub>1</sub>, Q<sub>2</sub>, Q<sub>3</sub></em>) is spanned by three orthogonal shock factors:
+        </p>
+        <ul>
+          <li><strong>Level (&Delta;L):</strong> A parallel shift across all three maturities (e.g., an across-the-board shift in the terminal Fed Funds rate).</li>
+          <li><strong>Slope (&Delta;S):</strong> A linear tilt between front and deferred quarters (bull steepening or bear flattening).</li>
+          <li><strong>Curvature (&Delta;C):</strong> A local non-linear kink at the middle ("belly") contract <em>Q<sub>2</sub></em> relative to the wings <em>Q<sub>1</sub></em> and <em>Q<sub>3</sub></em>.</li>
+        </ul>
+        <div class="math-box">
+          <span class="comment">// Rate shock decomposition across consecutive quarterly contracts [Q1, Q2, Q3]:</span><br>
+          &Delta;R<sub>1</sub> = &Delta;L &minus; &Delta;S + 0.5 &middot; &Delta;C<br>
+          &Delta;R<sub>2</sub> = &Delta;L &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&minus; 0.5 &middot; &Delta;C<br>
+          &Delta;R<sub>3</sub> = &Delta;L + &Delta;S + 0.5 &middot; &Delta;C<br><br>
+          <span class="comment">// Price shock vector (&Delta;P_i = -&Delta;R_i):</span><br>
+          &Delta;P<sub>1</sub> = &minus;&Delta;L + &Delta;S &minus; 0.5 &middot; &Delta;C<br>
+          &Delta;P<sub>2</sub> = &minus;&Delta;L &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ 0.5 &middot; &Delta;C<br>
+          &Delta;P<sub>3</sub> = &minus;&Delta;L &minus; &Delta;S &minus; 0.5 &middot; &Delta;C
+        </div>
+      </section>
+
+      <!-- SECTION 03 -->
+      <section id="sec-3" class="module-section">
+        <div class="sec-header">
+          <span class="sec-badge">03</span>
+          <h2 class="sec-title">Algebraic Proofs: 2-Leg Calendar vs. 3-Leg Butterfly Neutrality</h2>
+        </div>
+        <p>
+          Using the factor equations above, we derive the exact P&amp;L sensitivity of both spread structures per 1 unit traded (multiplying price point changes by $2,500/point, or basis-point changes by $25/bp).
+        </p>
+
+        <div class="proof-step">
+          <div class="proof-label">Proof A: 2-Leg Calendar Spread &mdash; Weight Vector w<sub>cal</sub> = [+1, &minus;1, 0]<sup>T</sup></div>
+          <div class="math-box">
+            &Delta;P<sub>cal</sub> = &Delta;P<sub>1</sub> &minus; &Delta;P<sub>2</sub> = (&minus;&Delta;L + &Delta;S &minus; 0.5&Delta;C) &minus; (&minus;&Delta;L + 0.5&Delta;C)<br>
+            &Delta;P<sub>cal</sub> = (&minus;&Delta;L + &Delta;L) + &Delta;S + (&minus;0.5&Delta;C &minus; 0.5&Delta;C) = &Delta;S &minus; &Delta;C<br><br>
+            <span class="result">&Delta;PnL<sub>cal</sub> ($) = 25 &times; (&Delta;S &minus; &Delta;C)</span><br>
+            <span class="comment">// Conclusion: Parallel shocks (&Delta;L) vanish, but linear slope shocks (&Delta;S) hit P&amp;L 1-for-1.</span>
+          </div>
+        </div>
+
+        <div class="proof-step">
+          <div class="proof-label">Proof B: 3-Leg Butterfly &mdash; Weight Vector w<sub>fly</sub> = [+1, &minus;2, +1]<sup>T</sup></div>
+          <div class="math-box">
+            &Delta;P<sub>fly</sub> = &Delta;P<sub>1</sub> &minus; 2&Delta;P<sub>2</sub> + &Delta;P<sub>3</sub><br>
+            &Delta;P<sub>fly</sub> = (&minus;&Delta;L + &Delta;S &minus; 0.5&Delta;C) &minus; 2(&minus;&Delta;L + 0.5&Delta;C) + (&minus;&Delta;L &minus; &Delta;S &minus; 0.5&Delta;C)<br>
+            &Delta;P<sub>fly</sub> = (&minus;1 + 2 &minus; 1)&Delta;L + (+1 + 0 &minus; 1)&Delta;S + (&minus;0.5 &minus; 1.0 &minus; 0.5)&Delta;C<br>
+            &Delta;P<sub>fly</sub> = 0 &middot; &Delta;L + 0 &middot; &Delta;S &minus; 2.0 &middot; &Delta;C = &minus;2.0 &middot; &Delta;C<br><br>
+            <span class="result">&Delta;PnL<sub>fly</sub> ($) = &minus;50 &times; &Delta;C</span><br>
+            <span class="comment">// Conclusion: Both Level (&Delta;L) and Slope (&Delta;S) vanish identically; only Curvature (&Delta;C) remains.</span>
+          </div>
+        </div>
+
+        <!-- Interactive FOMC Shock Simulator -->
+        <div class="lab-panel">
+          <div class="lab-header">
+            <span class="lab-title">Interactive Lab 1: Overnight FOMC Factor Shock Simulator (Per 1 Unit)</span>
+          </div>
+          <div class="slider-grid">
+            <div class="control-group">
+              <label>Level Shock (&Delta;L) <span class="val-readout" id="val-dL">+25.0 bps</span></label>
+              <input type="range" id="in-dL" min="-40" max="40" step="1" value="25">
+            </div>
+            <div class="control-group">
+              <label>Slope Shock (&Delta;S) <span class="val-readout" id="val-dS">-10.0 bps</span></label>
+              <input type="range" id="in-dS" min="-25" max="25" step="0.5" value="-10">
+            </div>
+            <div class="control-group">
+              <label>Curvature Kink (&Delta;C) <span class="val-readout" id="val-dC">+1.5 bps</span></label>
+              <input type="range" id="in-dC" min="-10" max="10" step="0.25" value="1.5">
+            </div>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-lbl">Contract Shocks (&Delta;R<sub>1</sub>, &Delta;R<sub>2</sub>, &Delta;R<sub>3</sub>)</div>
+              <div class="kpi-num" id="out-dR" style="font-size:14px;">+35.8, +24.3, +15.8</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-lbl">2-Leg Calendar P&amp;L</div>
+              <div class="kpi-num" id="out-pnl-cal">-$287.50</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-lbl">3-Leg Butterfly P&amp;L</div>
+              <div class="kpi-num" id="out-pnl-fly">-$75.00</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-lbl">Tail-Risk Reduction</div>
+              <div class="kpi-num gold-txt" id="out-red">73.9%</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 04 -->
+      <section id="sec-4" class="module-section">
+        <div class="sec-header">
+          <span class="sec-badge">04</span>
+          <h2 class="sec-title">Overnight Variance &amp; Gaussian Expected Shortfall (CVaR)</h2>
+        </div>
+        <p>
+          Assuming independent Gaussian overnight factor shocks &Delta;L ~ N(0, &sigma;<sub>L</sub><sup>2</sup>), &Delta;S ~ N(0, &sigma;<sub>S</sub><sup>2</sup>), and &Delta;C ~ N(0, &sigma;<sub>C</sub><sup>2</sup>), we derive the closed-form overnight P&amp;L standard deviation and 95% Expected Shortfall (CVaR<sub>0.95</sub>):
+        </p>
+        <div class="math-box">
+          &sigma;(&Delta;PnL<sub>cal</sub>) = 25 &middot; &radic;(&sigma;<sub>S</sub><sup>2</sup> + &sigma;<sub>C</sub><sup>2</sup>)<br>
+          &sigma;(&Delta;PnL<sub>fly</sub>) = 50 &middot; &sigma;<sub>C</sub><br><br>
+          <span class="comment">// For a zero-mean normal distribution, Expected Shortfall at confidence level &alpha; = 0.95 is:</span><br>
+          CVaR<sub>0.95</sub> = &minus;&sigma;<sub>PnL</sub> &middot; [ &phi;(&Phi;<sup>&minus;1</sup>(0.95)) / (1 &minus; 0.95) ] &approx; <span class="accent">&minus;2.0627 &middot; &sigma;<sub>PnL</sub></span><br><br>
+          <span class="comment">// Plugging in empirical FOMC night parameters (&sigma;_S = 8.0 bps, &sigma;_C = 1.25 bps):</span><br>
+          &sigma;(&Delta;PnL<sub>cal</sub>) = 25 &times; &radic;(64 + 1.5625) = $202.42 &nbsp;&rArr;&nbsp; CVaR<sub>0.95, cal</sub> = <span class="neg">&minus;$417.53</span><br>
+          &sigma;(&Delta;PnL<sub>fly</sub>) = 50 &times; 1.25 = $62.50 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&rArr;&nbsp; CVaR<sub>0.95, fly</sub> = <span class="result">&minus;$128.92 (&minus;69.1% risk)</span>
+        </div>
+      </section>
+
+      <!-- SECTION 05 -->
+      <section id="sec-5" class="module-section">
+        <div class="sec-header">
+          <span class="sec-badge">05</span>
+          <h2 class="sec-title">Ornstein-Uhlenbeck (OU) Stochastic Process &amp; Exact AR(1) Calibration</h2>
+        </div>
+        <p>
+          Stationary curve spreads follow a continuous-time <strong>Ornstein-Uhlenbeck (OU)</strong> mean-reverting process governed by the stochastic differential equation (SDE):
+        </p>
+        <div class="math-box">
+          dX<sub>t</sub> = &kappa;(&theta; &minus; X<sub>t</sub>) dt + &sigma;<sub>ou</sub> dW<sub>t</sub>
+        </div>
+        <p>
+          where <strong>&kappa; &gt; 0</strong> is the speed of mean reversion, <strong>&theta;</strong> is the long-run equilibrium spread level, <strong>&sigma;<sub>ou</sub></strong> is instantaneous volatility, and <strong>W<sub>t</sub></strong> is standard Brownian motion.
+        </p>
+
+        <div class="proof-step">
+          <div class="proof-label">Step 1: Exact Discretization to AR(1)</div>
+          <p>Applying It&ocirc;'s Lemma to <em>f(X<sub>t</sub>, t) = X<sub>t</sub> e<sup>&kappa;t</sup></em> and integrating over a discrete trading day step <em>&Delta;t = 1</em> yields the exact Gaussian transition density:</p>
+          <div class="math-box">
+            X<sub>t</sub> = &theta;(1 &minus; e<sup>&minus;&kappa;&Delta;t</sup>) + e<sup>&minus;&kappa;&Delta;t</sup> X<sub>t&minus;1</sub> + &epsilon;<sub>t</sub>, &nbsp;&nbsp; &epsilon;<sub>t</sub> ~ N(0, &sigma;<sub>&epsilon;</sub><sup>2</sup>)<br><br>
+            <span class="comment">// Matching to Ordinary Least Squares AR(1): y_t = &alpha; + &beta; &middot; y_{t-1} + &epsilon;_t</span><br>
+            &beta; = e<sup>&minus;&kappa;&Delta;t</sup> &nbsp;&rArr;&nbsp; <span class="result">&kappa; = &minus;ln(&beta;) / &Delta;t</span> &nbsp;&nbsp;(requires 0 &lt; &beta; &lt; 1 for stationarity)<br>
+            &alpha; = &theta;(1 &minus; &beta;) &nbsp;&rArr;&nbsp; <span class="result">&theta; = &alpha; / (1 &minus; &beta;)</span>
+          </div>
+        </div>
+
+        <div class="proof-step">
+          <div class="proof-label">Step 2: Half-Life (&tau;<sub>1/2</sub>), Equilibrium Variance, and Z-Score</div>
+          <div class="math-box">
+            <span class="comment">// Expected deterministic decay E[X_t - &theta; | X_0] = (X_0 - &theta;) e^{-&kappa;t} = 0.5 (X_0 - &theta;):</span><br>
+            e<sup>&minus;&kappa;&tau;<sub>1/2</sub></sup> = 0.5 &nbsp;&rArr;&nbsp; <span class="result">&tau;<sub>1/2</sub> = ln(2) / &kappa;</span> (trading days)<br><br>
+            <span class="comment">// Exact discrete-to-continuous diffusion mapping &amp; stationary standard deviation:</span><br>
+            &sigma;<sub>&epsilon;</sub><sup>2</sup> = (&sigma;<sub>ou</sub><sup>2</sup> / 2&kappa;)(1 &minus; e<sup>&minus;2&kappa;&Delta;t</sup>) &nbsp;&rArr;&nbsp; &sigma;<sub>ou</sub> = &sigma;<sub>&epsilon;</sub> &radic;[ 2&kappa; / (1 &minus; &beta;<sup>2</sup>) ]<br>
+            &sigma;<sub>eq</sub> = &sigma;<sub>ou</sub> / &radic;(2&kappa;) = &sigma;<sub>&epsilon;</sub> / &radic;(1 &minus; &beta;<sup>2</sup>)<br>
+            <span class="result">Z<sub>t</sub> = (X<sub>t</sub> &minus; &theta;) / &sigma;<sub>eq</sub></span>
+          </div>
+        </div>
+
+        <!-- Interactive OU Calculator -->
+        <div class="lab-panel">
+          <div class="lab-header">
+            <span class="lab-title">Interactive Lab 2: Discrete AR(1) &rarr; Continuous-Time OU Parameter Calibrator</span>
+          </div>
+          <div class="slider-grid">
+            <div class="control-group">
+              <label>AR(1) Autoregression (&beta;) <span class="val-readout" id="val-beta">0.891</span></label>
+              <input type="range" id="in-beta" min="0.50" max="0.99" step="0.005" value="0.891">
+            </div>
+            <div class="control-group">
+              <label>Residual Daily SD (&sigma;<sub>&epsilon;</sub> bps) <span class="val-readout" id="val-sigeps">1.10 bps</span></label>
+              <input type="range" id="in-sigeps" min="0.25" max="3.50" step="0.05" value="1.10">
+            </div>
+            <div class="control-group">
+              <label>Current Deviation (X<sub>t</sub> &minus; &theta;) <span class="val-readout" id="val-dev">-4.25 bps</span></label>
+              <input type="range" id="in-dev" min="-10" max="10" step="0.25" value="-4.25">
+            </div>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-lbl">Reversion Speed (&kappa;)</div>
+              <div class="kpi-num" id="out-kappa">0.1154 / day</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-lbl">Mean-Reversion Half-Life (&tau;<sub>1/2</sub>)</div>
+              <div class="kpi-num gold-txt" id="out-hl">6.01 days</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-lbl">Equilibrium SD (&sigma;<sub>eq</sub>)</div>
+              <div class="kpi-num" id="out-eqsd">2.42 bps</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-lbl">Current OU Z-Score (Z<sub>t</sub>)</div>
+              <div class="kpi-num pos" id="out-z">-1.75 &sigma;</div>
+            </div>
+          </div>
+          <canvas id="ouCanvas" width="800" height="220"></canvas>
+        </div>
+      </section>
+
+      <!-- SECTION 06 -->
+      <section id="sec-6" class="module-section">
+        <div class="sec-header">
+          <span class="sec-badge">06</span>
+          <h2 class="sec-title">Transaction Cost Hurdles &amp; Fee-Clearance Gate</h2>
+        </div>
+        <p>
+          Executing a 1-lot 2-leg calendar spread trades <strong>2 contracts</strong>, whereas executing a 1-lot 3-leg butterfly (<code>+1 / -2 / +1</code>) trades <strong>4 contracts</strong>. At a retail all-in round-trip fee of <em>c</em> = $1.40 per contract:
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Execution Component</th>
+              <th>2-Leg Calendar (+1 / &minus;1)</th>
+              <th>3-Leg Butterfly (+1 / &minus;2 / +1)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Contracts Traded per Unit</strong></td>
+              <td>2 contracts</td>
+              <td>4 contracts</td>
+            </tr>
+            <tr>
+              <td><strong>Round-Trip Commission ($)</strong></td>
+              <td>2 &times; $1.40 = <strong>$2.80</strong></td>
+              <td>4 &times; $1.40 = <strong>$5.60</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Commission Hurdle in Quarter-Ticks ($6.25/tk)</strong></td>
+              <td>$2.80 / $6.25 = <strong>0.45 ticks</strong></td>
+              <td>$5.60 / $6.25 = <strong>0.90 ticks</strong></td>
+            </tr>
+            <tr>
+              <td><strong>SDM Minimum Expected Reversion Gate</strong></td>
+              <td>&ge; <strong>2.00 ticks</strong> ($12.50 &rarr; 4.5x fee)</td>
+              <td>&ge; <strong>3.00 ticks</strong> ($18.75 &rarr; 3.3x fee)</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- SECTION 07 -->
+      <section id="sec-7" class="module-section">
+        <div class="sec-header">
+          <span class="sec-badge">07</span>
+          <h2 class="sec-title">T-Bill Collateral Yield Stacking &amp; Portfolio Return Equation</h2>
+        </div>
+        <p>
+          Because CME intra-commodity <code>SR3</code> calendar and butterfly spreads require low initial margin (~$300–$600 per unit), roughly <strong>88% of account equity</strong> remains unencumbered in 3-Month U.S. Treasury Bills. Total portfolio return is the sum of passive collateral interest and active spread alpha:
+        </p>
+        <div class="math-box">
+          R<sub>portfolio</sub> = w<sub>tbill</sub> &middot; r<sub>tbill</sub> + [ (N<sub>lots</sub> &times; Ticks<sub>net/mo</sub> &times; 12 &times; $6.25) / Capital<sub>0</sub> ]<br><br>
+          <span class="comment">// Reference Benchmark ($30,000 Account, 6 Lots, w_tbill = 0.88, r_tbill = 4.39%, 14.5 net ticks/mo):</span><br>
+          Collateral Yield = 0.88 &times; 4.39% = <span class="accent">+3.86% ($1,158.96 / yr — NY State &amp; NYC Tax-Exempt)</span><br>
+          Active Spread Alpha = (6 &times; 14.5 &times; 12 &times; $6.25) / $30,000 = <span class="accent">+21.75% ($6,525.00 / yr)</span><br>
+          <span class="result">Total Annualized Return = 3.86% + 21.75% = 25.61% ($7,683.96 / yr)</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // --- LAB 1: OVERNIGHT FOMC FACTOR SHOCK SIMULATOR ---
+    const inDL = document.getElementById("in-dL");
+    const inDS = document.getElementById("in-dS");
+    const inDC = document.getElementById("in-dC");
+
+    function updateShockLab() {
+      const dL = parseFloat(inDL.value);
+      const dS = parseFloat(inDS.value);
+      const dC = parseFloat(inDC.value);
+
+      document.getElementById("val-dL").textContent = (dL >= 0 ? "+" : "") + dL.toFixed(1) + " bps";
+      document.getElementById("val-dS").textContent = (dS >= 0 ? "+" : "") + dS.toFixed(1) + " bps";
+      document.getElementById("val-dC").textContent = (dC >= 0 ? "+" : "") + dC.toFixed(2) + " bps";
+
+      const dR1 = dL - dS + 0.5 * dC;
+      const dR2 = dL - 0.5 * dC;
+      const dR3 = dL + dS + 0.5 * dC;
+
+      const pnlCal = 25.0 * (dS - dC);
+      const pnlFly = -50.0 * dC;
+
+      const fmtD = (v) => (v >= 0 ? "+" : "") + v.toFixed(1);
+      const fmtUSD = (v) => (v < 0 ? "-$" : "+$") + Math.abs(v).toFixed(2);
+
+      document.getElementById("out-dR").textContent = `${fmtD(dR1)}, ${fmtD(dR2)}, ${fmtD(dR3)} bps`;
+
+      const elCal = document.getElementById("out-pnl-cal");
+      elCal.textContent = fmtUSD(pnlCal);
+      elCal.className = "kpi-num " + (pnlCal >= 0 ? "pos" : "neg");
+
+      const elFly = document.getElementById("out-pnl-fly");
+      elFly.textContent = fmtUSD(pnlFly);
+      elFly.className = "kpi-num " + (pnlFly >= 0 ? "pos" : "neg");
+
+      const elRed = document.getElementById("out-red");
+      if (Math.abs(pnlCal) < 1e-6) {
+        elRed.textContent = "N/A (0 Cal Risk)";
+      } else {
+        const red = (1.0 - Math.abs(pnlFly) / Math.abs(pnlCal)) * 100.0;
+        elRed.textContent = red.toFixed(1) + "%";
+      }
+    }
+
+    [inDL, inDS, inDC].forEach(el => el.addEventListener("input", updateShockLab));
+    updateShockLab();
+
+    // --- LAB 2: ORNSTEIN-UHLENBECK CALIBRATOR & DECAY TRAJECTORY ---
+    const inBeta   = document.getElementById("in-beta");
+    const inSigEps = document.getElementById("in-sigeps");
+    const inDev    = document.getElementById("in-dev");
+    const canvas   = document.getElementById("ouCanvas");
+    const ctx      = canvas.getContext("2d");
+
+    function updateOULab() {
+      const beta   = parseFloat(inBeta.value);
+      const sigEps = parseFloat(inSigEps.value);
+      const dev    = parseFloat(inDev.value);
+
+      document.getElementById("val-beta").textContent = beta.toFixed(3);
+      document.getElementById("val-sigeps").textContent = sigEps.toFixed(2) + " bps";
+      document.getElementById("val-dev").textContent = (dev >= 0 ? "+" : "") + dev.toFixed(2) + " bps";
+
+      const kappa  = -Math.log(beta);
+      const hl     = Math.log(2.0) / kappa;
+      const eqSd   = sigEps / Math.sqrt(1.0 - beta * beta);
+      const zScore = dev / eqSd;
+
+      document.getElementById("out-kappa").textContent = kappa.toFixed(4) + " / day";
+      const elHl = document.getElementById("out-hl");
+      elHl.textContent = hl.toFixed(2) + " days";
+      elHl.className = "kpi-num " + (hl <= 10.0 ? "pos" : "neg");
+
+      document.getElementById("out-eqsd").textContent = eqSd.toFixed(2) + " bps";
+      const elZ = document.getElementById("out-z");
+      elZ.textContent = (zScore >= 0 ? "+" : "") + zScore.toFixed(2) + " σ";
+      elZ.className = "kpi-num " + (Math.abs(zScore) >= 1.75 ? "pos" : "gold-txt");
+
+      drawOUPlot(kappa, hl, dev, eqSd);
+    }
+
+    function drawOUPlot(kappa, hl, dev0, eqSd) {
+      const W = canvas.width;
+      const H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const padL = 54, padR = 24, padT = 22, padB = 30;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const maxDays = 25;
+      const maxY = Math.max(Math.abs(dev0) * 1.25, eqSd * 2.2, 4.0);
+
+      const toX = (t) => padL + (t / maxDays) * plotW;
+      const toY = (y) => padT + plotH * 0.5 - (y / maxY) * (plotH * 0.45);
+
+      // Zero equilibrium line (theta)
+      ctx.strokeStyle = "#475569";
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(padL, toY(0));
+      ctx.lineTo(W - padR, toY(0));
+      ctx.stroke();
+
+      // +/- 1.75 sigma entry bands
+      ctx.strokeStyle = "rgba(197, 155, 39, 0.35)";
+      ctx.beginPath();
+      ctx.moveTo(padL, toY(1.75 * eqSd));
+      ctx.lineTo(W - padR, toY(1.75 * eqSd));
+      ctx.moveTo(padL, toY(-1.75 * eqSd));
+      ctx.lineTo(W - padR, toY(-1.75 * eqSd));
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Expected deterministic OU decay curve: E[X_t - theta] = dev0 * exp(-kappa * t)
+      ctx.strokeStyle = "#38BDF8";
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      for (let i = 0; i <= 100; i++) {
+        const t = (i / 100) * maxDays;
+        const y = dev0 * Math.exp(-kappa * t);
+        if (i === 0) ctx.moveTo(toX(t), toY(y));
+        else ctx.lineTo(toX(t), toY(y));
+      }
+      ctx.stroke();
+
+      // Half-life marker point
+      if (hl <= maxDays) {
+        const hx = toX(hl);
+        const hy = toY(0.5 * dev0);
+        ctx.fillStyle = "#E2B842";
+        ctx.beginPath();
+        ctx.arc(hx, hy, 5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#E2B842";
+        ctx.font = "12px monospace";
+        ctx.fillText(`Half-Life = ${hl.toFixed(1)}d`, Math.min(hx + 8, W - 130), hy - 8);
+      }
+
+      // Axis labels
+      ctx.fillStyle = "#94A3B8";
+      ctx.font = "11px monospace";
+      ctx.fillText("Equilibrium (θ)", padL + 6, toY(0) - 5);
+      ctx.fillText("+1.75σ Gate", padL + 6, toY(1.75 * eqSd) - 4);
+      ctx.fillText("-1.75σ Gate", padL + 6, toY(-1.75 * eqSd) + 12);
+      ctx.fillText("Day 0", padL, H - 10);
+      ctx.fillText("Day 25", W - padR - 42, H - 10);
+    }
+
+    [inBeta, inSigEps, inDev].forEach(el => el.addEventListener("input", updateOULab));
+    updateOULab();
+  </script>
+</body>
+</html>
